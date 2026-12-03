@@ -180,6 +180,7 @@ fun PlayerGestures(
                 }
                 .pointerInput(
                     videoZoomAndContentScaleState,
+                    tapGestureState,
                     controlsVisibilityState.controlsLocked,
                     pictureInPictureState.isInPictureInPictureMode,
                 ) {
