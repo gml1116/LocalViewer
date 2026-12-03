@@ -89,7 +89,7 @@ fun PlayerGestures(
                         onDragCancel = subtitlePositionState::onDragCancel,
                     )
                 }
-                .pointerInput(pictureInPictureState.isInPictureInPictureMode) {
+                .pointerInput(tapGestureState, controlsVisibilityState.controlsLocked, pictureInPictureState.isInPictureInPictureMode) {
                     if (pictureInPictureState.isInPictureInPictureMode) return@pointerInput
 
                     detectTapGestures(
@@ -105,8 +105,11 @@ fun PlayerGestures(
                             )
                         },
                         onPress = {
-                            tryAwaitRelease()
-                            tapGestureState.handleOnLongPressRelease()
+                            try {
+                                tryAwaitRelease()
+                            } finally {
+                                tapGestureState.handleOnLongPressRelease()
+                            }
                         },
                         onLongPress = {
                             if (controlsVisibilityState.controlsLocked) return@detectTapGestures

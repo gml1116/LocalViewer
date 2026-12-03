@@ -575,4 +575,7 @@
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
+    <string name="embedded_player_controls">Next Player controls</string>
+    <string name="embedded_long_press_title">Temporary speed on long press</string>
+    <string name="embedded_long_press_summary">Hold to play at %1$.1f×. Release to restore the previous speed.</string>
 </resources>

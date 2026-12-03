@@ -517,4 +517,7 @@
     <plurals name="new_videos_count">
         <item quantity="other">%1$d 部新影片</item>
     </plurals>
+    <string name="embedded_player_controls">Next Player 播放控制項</string>
+    <string name="embedded_long_press_title">長按暫時加速</string>
+    <string name="embedded_long_press_summary">長按以 %1$.1f× 播放，放開恢復原來的速度。</string>
 </resources>

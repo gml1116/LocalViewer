@@ -80,7 +80,7 @@ android {
 
     defaultConfig {
         applicationId = "moe.tarsin.localviewer.plus"
-        versionCode = 38
+        versionCode = 39
         versionName = if (snapshot) {
             "1.14.2-SNAPSHOT"
         } else {

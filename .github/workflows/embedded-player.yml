@@ -1,0 +1,70 @@
+name: Embedded player checks and APK
+
+on:
+  push:
+    branches: [codex/embedded-next-player]
+    paths:
+      - 'app/**'
+      - 'nextplayer/**'
+      - '.github/workflows/embedded-player.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  player:
+    if: github.repository == 'gml1116/LocalViewer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '26'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
+      - name: Prepare unchanged official native libraries
+        run: |
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/upstream.apk" https://github.com/zmz125000/LocalViewer/releases/download/1.14.2/LocalViewer-1.14.2-default-arm64-v8a.apk
+          printf '%s  %s\n' 1e57a1c68d404dc98bd8053dc4ffbad4014c16caed97c368206fed2262131e9f "$RUNNER_TEMP/upstream.apk" | sha256sum --check
+          python3 - <<'PY'
+          import os, pathlib, zipfile
+          target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'native' / 'arm64-v8a'
+          target.mkdir(parents=True)
+          with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP']) / 'upstream.apk') as apk:
+              for name in ('libehviewer.so', 'libffmpegJNI.so'):
+                  (target / name).write_bytes(apk.read('lib/arm64-v8a/' + name))
+          PY
+      - name: Format, test and build Android sources
+        run: |
+          chmod +x gradlew
+          mkdir -p artifact
+          ./gradlew --no-configuration-cache --max-workers=2 -Plocalviewer.prebuiltNativeDir="$RUNNER_TEMP/native" spotlessApply :nextplayer:feature:player:ktlintFormat
+          git diff --binary > artifact/ci-format.patch
+          ./gradlew --no-configuration-cache --max-workers=2 -Plocalviewer.prebuiltNativeDir="$RUNNER_TEMP/native" --continue :app:testDefaultDebugUnitTest --tests '*EmbeddedVideoPlayerTest' --tests '*NetworkSourceDialogTest' :nextplayer:core:datastore:testDebugUnitTest :nextplayer:feature:player:testDebugUnitTest :app:assembleDefaultDebug spotlessCheck :nextplayer:feature:player:ktlintCheck 2>&1 | tee artifact/verification.log
+      - name: Collect build evidence
+        if: always()
+        run: |
+          mkdir -p artifact
+          find app/build/outputs/apk -name '*.apk' -exec cp '{}' artifact/ \; 2>/dev/null || true
+          python3 - <<'PY'
+          import pathlib, shutil
+          root = pathlib.Path('.')
+          for folder in (root / 'app', root / 'nextplayer'):
+              for item in folder.rglob('TEST-*.xml'):
+                  if 'test-results' in item.parts:
+                      target = pathlib.Path('artifact/tests') / item
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(item, target)
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: localviewer-plus-controls
+          path: artifact/
+          retention-days: 7

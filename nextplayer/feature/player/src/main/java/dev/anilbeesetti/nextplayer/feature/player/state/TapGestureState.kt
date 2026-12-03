@@ -3,6 +3,7 @@ package dev.anilbeesetti.nextplayer.feature.player.state
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -31,7 +32,7 @@ fun rememberTapGestureState(
     longPressSpeed: Float,
 ): TapGestureState {
     val coroutineScope = rememberCoroutineScope()
-    val tapGestureState = remember {
+    val tapGestureState = remember(player, doubleTapGesture, seekIncrementMillis, useLongPressGesture, longPressSpeed) {
         TapGestureState(
             player = player,
             doubleTapGesture = doubleTapGesture,
@@ -40,6 +41,9 @@ fun rememberTapGestureState(
             longPressSpeed = longPressSpeed,
             coroutineScope = coroutineScope,
         )
+    }
+    DisposableEffect(tapGestureState) {
+        onDispose { tapGestureState.handleOnLongPressRelease() }
     }
     return tapGestureState
 }
@@ -113,6 +117,7 @@ class TapGestureState(
     fun handleLongPress(offset: Offset) {
         if (!useLongPressGesture) return
         if (!player.isPlaying) return
+        if (isLongPressGestureInAction) return
 
         isLongPressGestureInAction = true
         currentSpeed = player.playbackParameters.speed

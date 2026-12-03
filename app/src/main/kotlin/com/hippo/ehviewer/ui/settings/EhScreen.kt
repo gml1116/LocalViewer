@@ -43,6 +43,7 @@ import com.hippo.ehviewer.ui.tools.awaitSelectItem
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.anilbeesetti.nextplayer.feature.player.ui.EmbeddedPlayerSettings
 import moe.tarsin.snackbar
 
 /**
@@ -289,6 +290,7 @@ fun AnimatedVisibilityScope.EhScreen(navigator: DestinationsNavigator) = Screen(
                 title = stringResource(id = R.string.settings_use_media3_player),
                 state = useMedia3Player,
             )
+            EmbeddedPlayerSettings()
             AnimatedVisibility(visible = !useMedia3Player.value) {
                 Column {
                     SwitchPreference(

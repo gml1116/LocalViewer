@@ -27,6 +27,12 @@ The standalone Next Player recursive-scanning screen is not imported into LocalV
 
 ## Verification and limits
 
+### Additional controls integration — 2026-12-03
+
+The host General settings now expose long-press acceleration and Material You controls using the embedded playback preference repository. Long-press acceleration defaults to 2× when the preference is absent; an explicitly saved disabled value is preserved. Releasing or cancelling a hold restores the prior speed, including speeds other than 1×. Gesture state and pointer handlers follow setting changes. English, Simplified Chinese and Traditional Chinese labels are supplied.
+
+The dedicated `embedded-player.yml` workflow builds Android/player sources using the same checksum-verified official native libraries described below. Its cloud-signed debug APK is a build intermediate; delivery is signed locally with the existing installation certificate. Personal signing keys are not uploaded.
+
 - Latest host integration checks: 3 queue/path tests and 2 SMB/WebDAV dialog tests passed.
 - Android debug APK compilation, Spotless and the checked player/UI ktlint checks passed.
 - Latest player suite: 207 of 208 tests passed; `VerticalProgressViewTest.disabledMaterialYouUsesThinWhiteTrack` timed out waiting for a Robolectric screenshot. An isolated rerun also timed out. This suite is not reported as fully passing.
