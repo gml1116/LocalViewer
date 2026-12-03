@@ -19,7 +19,9 @@ kotlin {
 
         androidMain {
             dependencies {
-                api(project.dependencies.platform(libs.compose.bom))
+                // Alpha Material3 must keep its matching Foundation binary contract,
+                // even when the embedded player brings newer stable Compose dependencies.
+                api(project.dependencies.enforcedPlatform(libs.compose.bom))
                 api(libs.compose.foundation)
                 implementation(libs.androidx.activity.compose)
             }

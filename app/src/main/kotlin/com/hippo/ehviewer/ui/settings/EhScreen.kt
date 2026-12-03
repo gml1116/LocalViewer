@@ -289,20 +289,6 @@ fun AnimatedVisibilityScope.EhScreen(navigator: DestinationsNavigator) = Screen(
                 title = stringResource(id = R.string.settings_use_media3_player),
                 state = useMedia3Player,
             )
-            AnimatedVisibility(visible = useMedia3Player.value) {
-                val playbackResume = Settings.media3PlaybackResume.asMutableState()
-                val resumeEntries = stringArrayResource(id = com.hippo.ehviewer.R.array.media3_playback_resume_entries)
-                val resumeValues = integerArrayResource(id = com.hippo.ehviewer.R.array.media3_playback_resume_values)
-                val resumeIndex = resumeValues.indexOf(playbackResume.value).let { if (it >= 0) it else 0 }
-                val resumeLabel = resumeEntries.getOrElse(resumeIndex) { resumeEntries.firstOrNull().orEmpty() }
-                SimpleMenuPreferenceInt(
-                    title = stringResource(id = R.string.settings_media3_playback_resume),
-                    summary = stringResource(id = R.string.settings_media3_playback_resume_summary, resumeLabel),
-                    entry = com.hippo.ehviewer.R.array.media3_playback_resume_entries,
-                    entryValueRes = com.hippo.ehviewer.R.array.media3_playback_resume_values,
-                    state = playbackResume,
-                )
-            }
             AnimatedVisibility(visible = !useMedia3Player.value) {
                 Column {
                     SwitchPreference(
@@ -320,10 +306,6 @@ fun AnimatedVisibilityScope.EhScreen(navigator: DestinationsNavigator) = Screen(
                 entry = com.hippo.ehviewer.R.array.video_scroll_to_next_entries,
                 entryValueRes = com.hippo.ehviewer.R.array.video_scroll_to_next_values,
                 state = Settings.videoScrollToNext.asMutableState(),
-            )
-            SwitchPreference(
-                title = stringResource(id = R.string.settings_media3_swap_level_gestures),
-                state = Settings.media3SwapLevelGestures.asMutableState(),
             )
             var defaultVideoPlayer by Settings.defaultVideoPlayerComponent.asMutableState()
             val alwaysAsk = stringResource(id = R.string.settings_default_video_player_always_ask)

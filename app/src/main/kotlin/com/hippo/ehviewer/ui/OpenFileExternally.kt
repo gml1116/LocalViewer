@@ -672,7 +672,8 @@ object OpenFileExternally {
         displayName: String,
         mimeType: String,
     ) {
-        val created = InternalVideoPlaylistRegistry.create(current, candidates)
+        val queue = candidates.ifEmpty { loadInternalVideoSiblings(current).ifEmpty { listOf(current) } }
+        val created = InternalVideoPlaylistRegistry.create(current, queue)
         try {
             if (current !is InternalVideoSource.Local) {
                 SmbGateway.beginVideoPlay("prepare:${current.javaClass.simpleName}")
@@ -2346,6 +2347,16 @@ object OpenFileExternally {
         error("empty or unreachable file")
     }
 
+    /** Resolve saved credentials only when the embedded player opens a queued item. */
+    internal suspend fun prepareEmbeddedVideoUri(source: InternalVideoSource): Uri {
+        val token = when (source) {
+            is InternalVideoSource.Local -> registerLocalStreamdoc(source.path, source.displayName, source.mimeType)
+            is InternalVideoSource.Smb -> registerSmbStreamdoc(source.sourceId, source.remotePath, source.displayName, source.mimeType, probeSize = false)
+            is InternalVideoSource.WebDav -> registerWebDavStreamdoc(source.sourceId, source.remotePath, source.displayName, source.mimeType, probeSize = false)
+        }
+        return StreamDocumentProvider.uriFor(token, source.displayName)
+    }
+
     private suspend fun registerSmbStreamdoc(
         sourceId: Long,
         remoteRelativeFile: String,
@@ -2661,7 +2672,7 @@ object OpenFileExternally {
                 }
                 withUIContext { context.startActivity(intent) }
             } else if (internalPlayer) {
-                val intent = VideoPlayerActivity.intent(
+                val intent = EmbeddedVideoPlayerActivity.intent(
                     context = context,
                     uri = uri,
                     title = displayName,

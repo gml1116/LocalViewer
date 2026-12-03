@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "This is a derivative community fork incorporating Next Player source. Credit both upstream projects and identify this fork when referring to its modifications."
+type: software
+title: "LocalViewer Plus with embedded Next Player"
+authors:
+  - name: "gml1116"
+repository-code: "https://github.com/gml1116/LocalViewer"
+license: GPL-3.0
+preferred-citation:
+  type: software
+  title: "LocalViewer"
+  authors:
+    - name: "LocalViewer contributors"
+  repository-code: "https://github.com/zmz125000/LocalViewer"
+  url: "https://github.com/zmz125000/LocalViewer/tree/aaa815a7b95d6f67dc7de843e0add059b81511ea"
+  commit: "aaa815a7b95d6f67dc7de843e0add059b81511ea"
+  version: "1.14.2"
+references:
+  - type: software
+    title: "Next Player"
+    authors:
+      - name: "Next Player contributors"
+    repository-code: "https://github.com/anilbeesetti/nextplayer"
+    url: "https://github.com/anilbeesetti/nextplayer/tree/f0a8d72c7c8fe5b4129186d7e0302ac4187c5496"
+    commit: "f0a8d72c7c8fe5b4129186d7e0302ac4187c5496"
+    version: "0.21.0"
+  - type: software
+    title: "Next Player Plus: embedded source snapshot"
+    authors:
+      - name: "Next Player contributors"
+      - name: "gml1116"
+    repository-code: "https://github.com/gml1116/nextplayer"
+    url: "https://github.com/gml1116/nextplayer/tree/f3f61f4f2cfe4499fe2ca62ce2a4732750693e79"
+    commit: "f3f61f4f2cfe4499fe2ca62ce2a4732750693e79"

@@ -205,14 +205,19 @@
             </intent-filter>
         </activity-alias>
         <activity
-            android:name=".ui.VideoPlayerActivity"
+            android:name=".ui.EmbeddedVideoPlayerActivity"
             android:colorMode="hdr"
             android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden"
             android:exported="false"
             android:launchMode="singleTop"
             android:resizeableActivity="true"
             android:supportsPictureInPicture="true"
-            android:theme="@style/AppTheme.VideoPlayer" />
+            android:theme="@style/NextPlayer" />
+        <provider
+            android:name=".provider.EmbeddedVideoProvider"
+            android:authorities="${applicationId}.embeddedvideo"
+            android:exported="false"
+            android:grantUriPermissions="false" />
         <activity
             android:name=".ui.PdfReaderActivity"
             android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden"

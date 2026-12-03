@@ -61,3 +61,16 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Embedded playback: Next Player v0.21.0
+https://github.com/anilbeesetti/nextplayer
+Licensed under the GNU General Public License v3.0. Source and license are included in nextplayer/.
+
+
+LocalViewer Plus integration modifications (2026-12-03), maintained by gml1116.
+This derivative work builds on LocalViewer contributors' code at
+aaa815a7b95d6f67dc7de843e0add059b81511ea (tag 1.14.2), and Next Player
+contributors' code at f0a8d72c7c8fe5b4129186d7e0302ac4187c5496, imported
+through the locally modified snapshot f3f61f4f2cfe4499fe2ca62ce2a4732750693e79.
+Original authors retain attribution. See CITATION.cff, FORK_NOTES.md and
+nextplayer/UPSTREAM.txt for source links, modifications and verification limits.

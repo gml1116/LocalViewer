@@ -114,12 +114,12 @@
     <string name="settings_library_overflow_menu">Library overflow menu</string>
     <string name="settings_library_overflow_menu_summary">Tap caption to open menu instead of long-pressing</string>
     <string name="settings_video_folder_cover_summary">When on, a folder with no image can show a video as its cover. Off hides that thumb; the cover path is still stored.</string>
-    <string name="settings_use_media3_player">Use Media3 player</string>
+    <string name="settings_use_media3_player">Use built-in player (Next Player)</string>
     <string name="settings_use_media3_player_summary">On: tap opens in-app player, long-press opens external app. Off: tap external, long-press in-app.</string>
-    <string name="settings_use_media3_player_for_library">Use Media3 player for library</string>
-    <string name="settings_use_media3_player_for_library_summary">When Use Media3 player is off: videos opened from the library all-videos list or a library video folder use the in-app player.</string>
-    <string name="settings_use_media3_player_for_local_files">Use Media3 player for local files</string>
-    <string name="settings_use_media3_player_for_local_files_summary">When Use Media3 player is off: videos opened while browsing local folders use the in-app player.</string>
+    <string name="settings_use_media3_player_for_library">Use built-in player (Next Player) for library</string>
+    <string name="settings_use_media3_player_for_library_summary">When Use built-in player (Next Player) is off: videos opened from the library all-videos list or a library video folder use the in-app player.</string>
+    <string name="settings_use_media3_player_for_local_files">Use built-in player (Next Player) for local files</string>
+    <string name="settings_use_media3_player_for_local_files_summary">When Use built-in player (Next Player) is off: videos opened while browsing local folders use the in-app player.</string>
     <string name="settings_video_scroll_to_next">Scroll to next video</string>
     <string name="settings_video_scroll_to_next_summary">Swipe up or down for the next or previous video.</string>
     <string name="settings_video_scroll_to_next_5_minutes">5 minutes</string>

@@ -1,0 +1,24 @@
+Next Player embedded playback source
+Original authors: Next Player authors and contributors
+Original repository: https://github.com/anilbeesetti/nextplayer
+Original base commit: f0a8d72c7c8fe5b4129186d7e0302ac4187c5496
+Version declared by original source: 0.21.0 (not a verified release tag)
+Imported modified snapshot: f3f61f4f2cfe4499fe2ca62ce2a4732750693e79
+Snapshot repository: https://github.com/gml1116/nextplayer
+License: GNU GPL v3.0, see LICENSE. Existing source notices remain applicable.
+
+Import scope: core/{common,data,database,datastore,domain,media,model,ui},
+feature/player, tools/ktlint-rules and supporting build configuration.
+The independent app, launcher and network browsing UI are not imported.
+
+Integration modifications by gml1116, dated 2026-12-03:
+- Selected-module settings and composite build substitution.
+- feature/player/EmbeddedPlayerRuntime.kt: host initialization and dependency graph.
+- feature/player/PlayerActivity.kt: lifecycle hooks for host progress tracking.
+- core/ui and feature/player Gradle configuration and version catalogue:
+  host-compatible shared dependency versions and enforced Compose platform.
+- EmbeddedPlayerRuntimeTest and Java-26-compatible test runtime configuration.
+
+LocalViewer's queue/content-provider bridge and SMB/WebDAV dialog tests live
+in the host source tree. See ../FORK_NOTES.md and ../CITATION.cff for the
+complete attribution, modification record and test limitations.

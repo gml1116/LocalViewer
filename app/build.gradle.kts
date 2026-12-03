@@ -18,6 +18,9 @@ plugins {
 // are only compiled into arm64-v8a + x86_64 (see CMake EHVIEWER_HDR_CODECS).
 // armeabi-v7a still gets libehviewer.so (archive/rust) with HDR JNI stubs.
 val supportedAbis = arrayOf("arm64-v8a", "x86_64", "armeabi-v7a")
+// Optional, checksum-verified libraries from the matching official release. The native
+// image/archive implementation is unchanged by the embedded-player integration.
+val prebuiltNativeDir = providers.gradleProperty("localviewer.prebuiltNativeDir").orNull
 // Ship JPEG XL export by default; allow smaller builds with -PjxlEncoder=false.
 val jxlEncoderEnabled = providers.gradleProperty("jxlEncoder").map(String::toBoolean).getOrElse(true)
 
@@ -46,7 +49,7 @@ android {
                     isUniversalApk = true
                 }
             } else {
-                include("arm64-v8a", "x86_64")
+                if (prebuiltNativeDir != null) include("arm64-v8a") else include("arm64-v8a", "x86_64")
             }
         }
     }
@@ -76,7 +79,7 @@ android {
     val snapshot = !hasProperty("release")
 
     defaultConfig {
-        applicationId = "moe.tarsin.localviewer"
+        applicationId = "moe.tarsin.localviewer.plus"
         versionCode = 38
         versionName = if (snapshot) {
             "1.14.2-SNAPSHOT"
@@ -85,9 +88,11 @@ android {
         }
         buildConfigField("boolean", "SNAPSHOT", "$snapshot")
         buildConfigField("boolean", "JXL_ENCODER_ENABLED", "$jxlEncoderEnabled")
-        externalNativeBuild {
-            cmake {
-                arguments += "-DEHVIEWER_JXL_ENCODER=${if (jxlEncoderEnabled) "ON" else "OFF"}"
+        if (prebuiltNativeDir == null) {
+            externalNativeBuild {
+                cmake {
+                    arguments += "-DEHVIEWER_JXL_ENCODER=${if (jxlEncoderEnabled) "ON" else "OFF"}"
+                }
             }
         }
         buildConfigField("String", "RAW_VERSION_NAME", "\"$versionName\"")
@@ -113,10 +118,16 @@ android {
         }
     }
 
-    externalNativeBuild {
-        cmake {
-            path = File("src/main/cpp/CMakeLists.txt")
+    if (prebuiltNativeDir == null) {
+        externalNativeBuild {
+            cmake {
+                path = File("src/main/cpp/CMakeLists.txt")
+            }
         }
+    }
+
+    if (prebuiltNativeDir != null) {
+        sourceSets.getByName("main").jniLibs.srcDir(file(prebuiltNativeDir))
     }
 
     compileOptions {
@@ -190,6 +201,10 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     namespace = "com.hippo.ehviewer"
 }
 
@@ -198,6 +213,7 @@ baselineProfile {
 }
 
 dependencies {
+    implementation("dev.anilbeesetti.nextplayer:embedded-player:0.21.0")
     implementation(projects.core.data)
     implementation(projects.core.i18n)
     implementation(projects.core.ui)
@@ -238,6 +254,13 @@ dependencies {
     implementation(libs.zxing.core)
     // Share enumeration: in-house [MsSrvsShareEnum] (NetrShareEnum over IPC$), no dcerpc.
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.16.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    // Robolectric's bytecode reader must understand the host's Java 26 classes.
+    listOf("asm", "asm-tree", "asm-commons", "asm-util", "asm-analysis").forEach {
+        testImplementation("org.ow2.asm:$it:9.9.1")
+    }
     implementation(libs.material.motion.core)
     implementation(libs.material.kolor)
 

@@ -121,6 +121,7 @@ class EhApplication : Application(), SingletonImageLoader.Factory {
         }
         CrashHandler.install()
         super.onCreate()
+        dev.anilbeesetti.nextplayer.feature.player.initializeEmbeddedPlayer(this@EhApplication)
         // Older builds scheduled a MediaStore content job. It wakes the process on any
         // photo or video change, including off the library tab. Live updates are
         // library-resume only; drop the leftover trigger before this start can run it.

@@ -28,7 +28,7 @@ dependencyResolutionManagement {
 }
 
 plugins {
-    id("com.android.settings") version "9.4.1"
+    id("com.android.settings") version "9.5.1"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
@@ -50,3 +50,11 @@ include(":core:common")
 include(":core:data")
 include(":core:i18n")
 include(":core:ui")
+
+// Compile Next Player's playback code into this APK; no external player app is required.
+includeBuild("nextplayer") {
+    dependencySubstitution {
+        substitute(module("dev.anilbeesetti.nextplayer:embedded-player"))
+            .using(project(":feature:player"))
+    }
+}

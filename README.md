@@ -1,3 +1,6 @@
+> **Community fork / 社区修改版**
+> Maintained by [gml1116](https://github.com/gml1116). Based on the upstream authors' work; original credits and licenses are retained. See [source citations and modification records](FORK_NOTES.md) and [CITATION.cff](CITATION.cff).
+
 <p align="right">
   <strong>English</strong>
   <span> | </span>
