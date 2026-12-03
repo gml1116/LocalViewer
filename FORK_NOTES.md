@@ -33,9 +33,11 @@ The host General settings now expose long-press acceleration and Material You co
 
 The dedicated `embedded-player.yml` workflow builds Android/player sources using the same checksum-verified official native libraries described below. Its cloud-signed debug APK is a build intermediate; delivery is signed locally with the existing installation certificate. Personal signing keys are not uploaded.
 
+Validation run: [47099391468](https://github.com/gml1116/LocalViewer/actions/runs/47099391468), source commit `cb3de1a7ff1e463f75c20f9ed6ca851a332d592a`. All 6 new checks passed: 2 preference/default persistence tests, 1 settings UI test and 3 temporary-speed tests. Together with the existing host/player checks, 218 of 219 tests passed; none were skipped. APK assembly and formatting checks succeeded, but the workflow correctly remains failed because of the screenshot timeout listed below. This is not a fully passing suite. The runtime source is unchanged by this validation-note update.
+
 - Latest host integration checks: 3 queue/path tests and 2 SMB/WebDAV dialog tests passed.
 - Android debug APK compilation, Spotless and the checked player/UI ktlint checks passed.
-- Latest player suite: 207 of 208 tests passed; `VerticalProgressViewTest.disabledMaterialYouUsesThinWhiteTrack` timed out waiting for a Robolectric screenshot. An isolated rerun also timed out. This suite is not reported as fully passing.
+- Latest player suite: 211 of 212 tests passed; `VerticalProgressViewTest.disabledMaterialYouUsesThinWhiteTrack` timed out waiting for a Robolectric screenshot. This is the same failure observed before the controls addition, including an earlier isolated rerun. This suite is not reported as fully passing.
 - Earlier full host suite: 1,204 passed, 16 failed and 16 skipped out of 1,236. Failures included initialization problems and assertion mismatches. No clean-baseline comparison established that every failure was pre-existing, and the entire suite was not repeated for publication.
 - No connected phone, functional emulator or real SMB/WebDAV server was available. Device playback remains unverified.
 
