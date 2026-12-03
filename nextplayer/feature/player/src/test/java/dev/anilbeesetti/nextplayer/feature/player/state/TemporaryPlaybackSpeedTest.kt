@@ -32,7 +32,10 @@ class TemporaryPlaybackSpeedTest {
     private val player = mock(Player::class.java).also {
         `when`(it.isPlaying).thenReturn(true)
         `when`(it.playbackParameters).thenAnswer { PlaybackParameters(speed) }
-        doAnswer { call -> speed = call.getArgument(0); null }.`when`(it).setPlaybackSpeed(anyFloat())
+        doAnswer { call ->
+            speed = call.getArgument(0)
+            null
+        }.`when`(it).setPlaybackSpeed(anyFloat())
     }
 
     @After
@@ -50,20 +53,32 @@ class TemporaryPlaybackSpeedTest {
     fun `release and duplicate callbacks preserve the original non-unit speed`() {
         val state = state()
         state.handleLongPress(Offset.Zero)
-        assertEquals(2f, speed)
+        assertEquals(
+            2f,
+            speed,
+        )
         state.handleLongPress(Offset.Zero)
         state.handleOnLongPressRelease()
         state.handleOnLongPressRelease()
-        assertEquals(1.25f, speed)
+        assertEquals(
+            1.25f,
+            speed,
+        )
     }
 
     @Test
     fun `disabled and paused playback do not accelerate`() {
         state(enabled = false).handleLongPress(Offset.Zero)
-        assertEquals(1.25f, speed)
+        assertEquals(
+            1.25f,
+            speed,
+        )
         `when`(player.isPlaying).thenReturn(false)
         state().handleLongPress(Offset.Zero)
-        assertEquals(1.25f, speed)
+        assertEquals(
+            1.25f,
+            speed,
+        )
     }
 
     @Test
@@ -71,18 +86,33 @@ class TemporaryPlaybackSpeedTest {
         val enabled = mutableStateOf(true)
         lateinit var current: TapGestureState
         compose.setContent {
-            current = rememberTapGestureState(player, DoubleTapGesture.BOTH, 10_000, enabled.value, 2f)
+            current = rememberTapGestureState(
+                player,
+                DoubleTapGesture.BOTH,
+                10_000,
+                enabled.value,
+                2f,
+            )
         }
         compose.runOnIdle {
             current.handleLongPress(Offset.Zero)
-            assertEquals(2f, speed)
+            assertEquals(
+                2f,
+                speed,
+            )
             enabled.value = false
         }
         compose.waitForIdle()
         compose.runOnIdle {
-            assertEquals(1.25f, speed)
+            assertEquals(
+                1.25f,
+                speed,
+            )
             current.handleLongPress(Offset.Zero)
-            assertEquals(1.25f, speed)
+            assertEquals(
+                1.25f,
+                speed,
+            )
         }
     }
 }

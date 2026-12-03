@@ -32,7 +32,13 @@ fun rememberTapGestureState(
     longPressSpeed: Float,
 ): TapGestureState {
     val coroutineScope = rememberCoroutineScope()
-    val tapGestureState = remember(player, doubleTapGesture, seekIncrementMillis, useLongPressGesture, longPressSpeed) {
+    val tapGestureState = remember(
+        player,
+        doubleTapGesture,
+        seekIncrementMillis,
+        useLongPressGesture,
+        longPressSpeed,
+    ) {
         TapGestureState(
             player = player,
             doubleTapGesture = doubleTapGesture,

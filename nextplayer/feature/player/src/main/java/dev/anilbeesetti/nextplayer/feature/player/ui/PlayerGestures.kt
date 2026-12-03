@@ -89,7 +89,11 @@ fun PlayerGestures(
                         onDragCancel = subtitlePositionState::onDragCancel,
                     )
                 }
-                .pointerInput(tapGestureState, controlsVisibilityState.controlsLocked, pictureInPictureState.isInPictureInPictureMode) {
+                .pointerInput(
+                    tapGestureState,
+                    controlsVisibilityState.controlsLocked,
+                    pictureInPictureState.isInPictureInPictureMode,
+                ) {
                     if (pictureInPictureState.isInPictureInPictureMode) return@pointerInput
 
                     detectTapGestures(

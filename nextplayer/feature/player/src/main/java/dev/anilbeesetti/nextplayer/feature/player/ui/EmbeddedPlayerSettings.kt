@@ -38,11 +38,19 @@ internal fun EmbeddedPlayerSettings(repository: PreferencesRepository) {
         Text(
             text = stringResource(R.string.embedded_player_controls),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
+            modifier = Modifier.padding(
+                horizontal = 16.dp,
+                vertical = 12.dp,
+            ).semantics {
+                heading()
+            },
         )
         PlayerSettingSwitch(
             title = stringResource(R.string.embedded_long_press_title),
-            summary = stringResource(R.string.embedded_long_press_summary, preferences.longPressControlsSpeed),
+            summary = stringResource(
+                R.string.embedded_long_press_summary,
+                preferences.longPressControlsSpeed,
+            ),
             checked = preferences.useLongPressControls,
             onCheckedChange = { enabled ->
                 scope.launch {
@@ -64,11 +72,25 @@ internal fun EmbeddedPlayerSettings(repository: PreferencesRepository) {
 }
 
 @Composable
-private fun PlayerSettingSwitch(title: String, summary: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun PlayerSettingSwitch(
+    title: String,
+    summary: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
     ListItem(
         headlineContent = { Text(title) },
         supportingContent = { Text(summary) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
-        modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        trailingContent = {
+            Switch(
+                checked = checked,
+                onCheckedChange = null,
+            )
+        },
+        modifier = Modifier.toggleable(
+            value = checked,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        ),
     )
 }
